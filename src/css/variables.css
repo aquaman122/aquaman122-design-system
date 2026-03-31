@@ -1,0 +1,959 @@
+/**
+ * Design System CSS Custom Properties
+ * Figma: 네일사이트 디자인시스템 (BxuymHkc9xIpugrJA2UvK0)
+ *
+ * 사용법: import '@aquaman122/design-system/css'
+ */
+
+/* ============================================================
+   Fonts
+   ============================================================ */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+
+:root {
+  /* ============================================================
+     Primitive Colors — Red
+     ============================================================ */
+  --color-red-20: #fff8f7;
+  --color-red-40: #fff0ef;
+  --color-red-60: #ffe9e7;
+  --color-red-80: #ffe2df;
+  --color-red-100: #ffdad6;
+  --color-red-150: #ffc7c2;
+  --color-red-200: #ffb3ad;
+  --color-red-250: #ff9f97;
+  --color-red-300: #ff8981;
+  --color-red-350: #ff7169;
+  --color-red-400: #ff5450;
+  --color-red-450: #ef4442;
+  --color-red-500: #dd3737;
+  --color-red-550: #cb292d;
+  --color-red-600: #ba1a22;
+  --color-red-650: #a80618;
+  --color-red-700: #930012;
+  --color-red-750: #7d000d;
+  --color-red-800: #680009;
+  --color-red-820: #600008;
+  --color-red-840: #580006;
+  --color-red-860: #500005;
+  --color-red-880: #480004;
+  --color-red-900: #410003;
+
+  /* Orange */
+  --color-orange-20: #fff8f6;
+  --color-orange-40: #fff1eb;
+  --color-orange-60: #ffeae0;
+  --color-orange-80: #ffe2d6;
+  --color-orange-100: #ffdbcb;
+  --color-orange-150: #ffc9ae;
+  --color-orange-200: #ffb691;
+  --color-orange-250: #ffa271;
+  --color-orange-300: #ff8d4c;
+  --color-orange-350: #fe761c;
+  --color-orange-400: #ec690a;
+  --color-orange-450: #d95f00;
+  --color-orange-500: #c55500;
+  --color-orange-550: #b14c00;
+  --color-orange-600: #9e4300;
+  --color-orange-650: #8b3a00;
+  --color-orange-700: #783100;
+  --color-orange-750: #662900;
+  --color-orange-800: #552100;
+  --color-orange-820: #4e1d00;
+  --color-orange-840: #471a00;
+  --color-orange-860: #411700;
+  --color-orange-880: #3a1400;
+  --color-orange-900: #341100;
+
+  /* Amber */
+  --color-amber-20: #fff8f4;
+  --color-amber-40: #fff1e5;
+  --color-amber-60: #ffebd6;
+  --color-amber-80: #ffe4c7;
+  --color-amber-100: #ffddb7;
+  --color-amber-150: #ffcb8d;
+  --color-amber-200: #ffb95d;
+  --color-amber-250: #fda61a;
+  --color-amber-300: #ed9900;
+  --color-amber-350: #db8d00;
+  --color-amber-400: #c98100;
+  --color-amber-450: #b87500;
+  --color-amber-500: #a66a00;
+  --color-amber-550: #955f00;
+  --color-amber-600: #855400;
+  --color-amber-650: #754900;
+  --color-amber-700: #653e00;
+  --color-amber-750: #553400;
+  --color-amber-800: #462a00;
+  --color-amber-820: #412600;
+  --color-amber-840: #3b2300;
+  --color-amber-860: #351f00;
+  --color-amber-880: #301b00;
+  --color-amber-900: #2a1700;
+
+  /* Yellow */
+  --color-yellow-20: #fff8f2;
+  --color-yellow-40: #fff2dd;
+  --color-yellow-60: #ffecc8;
+  --color-yellow-80: #ffe5b2;
+  --color-yellow-100: #ffdf9b;
+  --color-yellow-150: #ffce58;
+  --color-yellow-200: #f7be20;
+  --color-yellow-250: #e7b007;
+  --color-yellow-300: #d7a300;
+  --color-yellow-350: #c69700;
+  --color-yellow-400: #b68a00;
+  --color-yellow-450: #a67e00;
+  --color-yellow-500: #967100;
+  --color-yellow-550: #876500;
+  --color-yellow-600: #785a00;
+  --color-yellow-650: #694e00;
+  --color-yellow-700: #5b4300;
+  --color-yellow-750: #4d3800;
+  --color-yellow-800: #3f2e00;
+  --color-yellow-820: #3a2a00;
+  --color-yellow-840: #342600;
+  --color-yellow-860: #2f2200;
+  --color-yellow-880: #2a1e00;
+  --color-yellow-900: #251a00;
+
+  /* Lime */
+  --color-lime-20: #f0ffd6;
+  --color-lime-40: #ddffae;
+  --color-lime-60: #c8ff7f;
+  --color-lime-80: #b2fe4a;
+  --color-lime-100: #adf844;
+  --color-lime-150: #a0e936;
+  --color-lime-200: #92da26;
+  --color-lime-250: #85cc10;
+  --color-lime-300: #7abd00;
+  --color-lime-350: #70af00;
+  --color-lime-400: #67a000;
+  --color-lime-450: #5d9200;
+  --color-lime-500: #548400;
+  --color-lime-550: #4b7600;
+  --color-lime-600: #426900;
+  --color-lime-650: #395c00;
+  --color-lime-700: #304f00;
+  --color-lime-750: #284300;
+  --color-lime-800: #203600;
+  --color-lime-820: #1d3200;
+  --color-lime-840: #1a2d00;
+  --color-lime-860: #172900;
+  --color-lime-880: #142400;
+  --color-lime-900: #112000;
+
+  /* Green */
+  --color-green-20: #ebffe8;
+  --color-green-40: #d2ffd3;
+  --color-green-60: #b7ffbe;
+  --color-green-80: #95ffa6;
+  --color-green-100: #6bff8f;
+  --color-green-150: #5bf082;
+  --color-green-200: #4ae176;
+  --color-green-250: #38d369;
+  --color-green-300: #21c45d;
+  --color-green-350: #00b652;
+  --color-green-400: #00a74b;
+  --color-green-450: #009843;
+  --color-green-500: #008a3c;
+  --color-green-550: #007b35;
+  --color-green-600: #006e2f;
+  --color-green-650: #006028;
+  --color-green-700: #005321;
+  --color-green-750: #00461b;
+  --color-green-800: #003915;
+  --color-green-820: #003412;
+  --color-green-840: #002f10;
+  --color-green-860: #002b0e;
+  --color-green-880: #00260b;
+  --color-green-900: #002109;
+
+  /* Emerald */
+  --color-emerald-20: #e8ffef;
+  --color-emerald-40: #cdffe2;
+  --color-emerald-60: #aeffd5;
+  --color-emerald-80: #86ffc7;
+  --color-emerald-100: #6dfcbe;
+  --color-emerald-150: #5dedb0;
+  --color-emerald-200: #4cdfa3;
+  --color-emerald-250: #39d096;
+  --color-emerald-300: #21c289;
+  --color-emerald-350: #00b47d;
+  --color-emerald-400: #00a572;
+  --color-emerald-450: #009668;
+  --color-emerald-500: #00885e;
+  --color-emerald-550: #007a54;
+  --color-emerald-600: #006c4a;
+  --color-emerald-650: #005f40;
+  --color-emerald-700: #005237;
+  --color-emerald-750: #00452d;
+  --color-emerald-800: #003824;
+  --color-emerald-820: #003321;
+  --color-emerald-840: #002f1e;
+  --color-emerald-860: #002a1a;
+  --color-emerald-880: #002517;
+  --color-emerald-900: #002114;
+
+  /* Teal */
+  --color-teal-20: #e5fff9;
+  --color-teal-40: #c6fff4;
+  --color-teal-60: #a0ffef;
+  --color-teal-80: #76feea;
+  --color-teal-100: #70f8e5;
+  --color-teal-150: #5fead7;
+  --color-teal-200: #4edbc9;
+  --color-teal-250: #3bcdbb;
+  --color-teal-300: #23bfad;
+  --color-teal-350: #00b1a0;
+  --color-teal-400: #00a393;
+  --color-teal-450: #009486;
+  --color-teal-500: #008679;
+  --color-teal-550: #00786c;
+  --color-teal-600: #006a60;
+  --color-teal-650: #005d54;
+  --color-teal-700: #005048;
+  --color-teal-750: #00443c;
+  --color-teal-800: #003731;
+  --color-teal-820: #00332d;
+  --color-teal-840: #002e29;
+  --color-teal-860: #002924;
+  --color-teal-880: #002520;
+  --color-teal-900: #00201c;
+
+  /* Cyan */
+  --color-cyan-20: #f0fbff;
+  --color-cyan-40: #e0f8ff;
+  --color-cyan-60: #d0f4ff;
+  --color-cyan-80: #bef0ff;
+  --color-cyan-100: #acedff;
+  --color-cyan-150: #74e3ff;
+  --color-cyan-200: #49d7f6;
+  --color-cyan-250: #34c9e8;
+  --color-cyan-300: #13bbda;
+  --color-cyan-350: #00adca;
+  --color-cyan-400: #009eb9;
+  --color-cyan-450: #0090a9;
+  --color-cyan-500: #008399;
+  --color-cyan-550: #007589;
+  --color-cyan-600: #00687a;
+  --color-cyan-650: #005b6b;
+  --color-cyan-700: #004e5c;
+  --color-cyan-750: #00424e;
+  --color-cyan-800: #003640;
+  --color-cyan-820: #00313b;
+  --color-cyan-840: #002c35;
+  --color-cyan-860: #002830;
+  --color-cyan-880: #00232b;
+  --color-cyan-900: #001f26;
+
+  /* Sky */
+  --color-sky-20: #f6faff;
+  --color-sky-40: #ebf5ff;
+  --color-sky-60: #e0f0ff;
+  --color-sky-80: #d4ebff;
+  --color-sky-100: #c9e6ff;
+  --color-sky-150: #abdaff;
+  --color-sky-200: #8aceff;
+  --color-sky-250: #62c2ff;
+  --color-sky-300: #35b5fb;
+  --color-sky-350: #19a7ec;
+  --color-sky-400: #009adb;
+  --color-sky-450: #008cc8;
+  --color-sky-500: #007fb5;
+  --color-sky-550: #0071a3;
+  --color-sky-600: #006491;
+  --color-sky-650: #00587f;
+  --color-sky-700: #004c6e;
+  --color-sky-750: #00405e;
+  --color-sky-800: #00344d;
+  --color-sky-820: #002f47;
+  --color-sky-840: #002b41;
+  --color-sky-860: #00263b;
+  --color-sky-880: #002235;
+  --color-sky-900: #001e2f;
+
+  /* Blue */
+  --color-blue-20: #f9f9ff;
+  --color-blue-40: #f1f3ff;
+  --color-blue-60: #e9edff;
+  --color-blue-80: #e0e8ff;
+  --color-blue-100: #d8e2ff;
+  --color-blue-150: #c3d4ff;
+  --color-blue-200: #adc6ff;
+  --color-blue-250: #97b8ff;
+  --color-blue-300: #80aaff;
+  --color-blue-350: #689cff;
+  --color-blue-400: #4c8eff;
+  --color-blue-450: #3881f4;
+  --color-blue-500: #2473e6;
+  --color-blue-550: #0166d8;
+  --color-blue-600: #005ac1;
+  --color-blue-650: #004faa;
+  --color-blue-700: #004494;
+  --color-blue-750: #00397e;
+  --color-blue-800: #002e69;
+  --color-blue-820: #002a61;
+  --color-blue-840: #002659;
+  --color-blue-860: #002251;
+  --color-blue-880: #001e49;
+  --color-blue-900: #001a41;
+
+  /* Violet */
+  --color-violet-20: #fef7ff;
+  --color-violet-40: #f8f1ff;
+  --color-violet-60: #f3eaff;
+  --color-violet-80: #eee4ff;
+  --color-violet-100: #e9ddff;
+  --color-violet-150: #ddcdff;
+  --color-violet-200: #d0bcff;
+  --color-violet-250: #c4acff;
+  --color-violet-300: #b89bff;
+  --color-violet-350: #ac8aff;
+  --color-violet-400: #a078ff;
+  --color-violet-450: #9466ff;
+  --color-violet-500: #8758f1;
+  --color-violet-550: #7a4ae3;
+  --color-violet-600: #6d3bd6;
+  --color-violet-650: #612bc9;
+  --color-violet-700: #5517bd;
+  --color-violet-750: #4900ad;
+  --color-violet-800: #3c0091;
+  --color-violet-820: #370086;
+  --color-violet-840: #32007b;
+  --color-violet-860: #2d0070;
+  --color-violet-880: #280066;
+  --color-violet-900: #23005c;
+
+  /* Purple */
+  --color-purple-20: #fff7fe;
+  --color-purple-40: #fcf0ff;
+  --color-purple-60: #f8e9ff;
+  --color-purple-80: #f4e2ff;
+  --color-purple-100: #f0dbff;
+  --color-purple-150: #e7c9ff;
+  --color-purple-200: #deb7ff;
+  --color-purple-250: #d4a5ff;
+  --color-purple-300: #cb93ff;
+  --color-purple-350: #c180ff;
+  --color-purple-400: #b76cff;
+  --color-purple-450: #ad59fb;
+  --color-purple-500: #9f4aed;
+  --color-purple-550: #923be0;
+  --color-purple-600: #842ad2;
+  --color-purple-650: #7714c5;
+  --color-purple-700: #6900b2;
+  --color-purple-750: #590099;
+  --color-purple-800: #4a0080;
+  --color-purple-820: #440076;
+  --color-purple-840: #3e006c;
+  --color-purple-860: #380063;
+  --color-purple-880: #320059;
+  --color-purple-900: #2c0050;
+
+  /* Fuchsia */
+  --color-fuchsia-20: #fff7fa;
+  --color-fuchsia-40: #ffeffb;
+  --color-fuchsia-60: #ffe7fb;
+  --color-fuchsia-80: #ffdefc;
+  --color-fuchsia-100: #ffd6fd;
+  --color-fuchsia-150: #fec0ff;
+  --color-fuchsia-200: #faabff;
+  --color-fuchsia-250: #f695ff;
+  --color-fuchsia-300: #f17eff;
+  --color-fuchsia-350: #eb64ff;
+  --color-fuchsia-400: #e14ef8;
+  --color-fuchsia-450: #d13ee9;
+  --color-fuchsia-500: #c22cdb;
+  --color-fuchsia-550: #b315cd;
+  --color-fuchsia-600: #a200bb;
+  --color-fuchsia-650: #8f00a4;
+  --color-fuchsia-700: #7c008f;
+  --color-fuchsia-750: #69007a;
+  --color-fuchsia-800: #570065;
+  --color-fuchsia-820: #50005d;
+  --color-fuchsia-840: #490056;
+  --color-fuchsia-860: #43004e;
+  --color-fuchsia-880: #3c0046;
+  --color-fuchsia-900: #35003f;
+
+  /* Pink */
+  --color-pink-20: #fff8f8;
+  --color-pink-40: #fff0f3;
+  --color-pink-60: #ffe8ee;
+  --color-pink-80: #ffe0e9;
+  --color-pink-100: #ffd9e4;
+  --color-pink-150: #ffc5d9;
+  --color-pink-200: #ffb0cd;
+  --color-pink-250: #ff9ac2;
+  --color-pink-300: #ff82b7;
+  --color-pink-350: #ff67ad;
+  --color-pink-400: #f651a1;
+  --color-pink-450: #e64394;
+  --color-pink-500: #d53587;
+  --color-pink-550: #c4267a;
+  --color-pink-600: #b4146d;
+  --color-pink-650: #a20060;
+  --color-pink-700: #8c0053;
+  --color-pink-750: #780046;
+  --color-pink-800: #640039;
+  --color-pink-820: #5c0034;
+  --color-pink-840: #540030;
+  --color-pink-860: #4c002b;
+  --color-pink-880: #450026;
+  --color-pink-900: #3e0022;
+
+  /* Rose */
+  --color-rose-20: #fff8f7;
+  --color-rose-40: #fff0f0;
+  --color-rose-60: #ffe9e9;
+  --color-rose-80: #ffe1e2;
+  --color-rose-100: #ffdadb;
+  --color-rose-150: #ffc6c9;
+  --color-rose-200: #ffb2b7;
+  --color-rose-250: #ff9ea5;
+  --color-rose-300: #ff8792;
+  --color-rose-350: #ff6e7f;
+  --color-rose-400: #ff506b;
+  --color-rose-450: #f13d5d;
+  --color-rose-500: #e02f52;
+  --color-rose-550: #ce2046;
+  --color-rose-600: #bc0b3b;
+  --color-rose-650: #a70032;
+  --color-rose-700: #91002b;
+  --color-rose-750: #7c0023;
+  --color-rose-800: #67001c;
+  --color-rose-820: #5f0019;
+  --color-rose-840: #570016;
+  --color-rose-860: #4f0013;
+  --color-rose-880: #480010;
+  --color-rose-900: #40000e;
+
+  /* ============================================================
+     Semantic Colors — Object (Light Mode)
+     ============================================================ */
+  --color-object-boldest:     #191b24;
+  --color-object-bolder:      #292c35;
+  --color-object-bold:        #444650;
+  --color-object-normal:      #5c5e68;
+  --color-object-neutral:     #04061a8c;
+  --color-object-alternative: #00031f70;
+  --color-object-assistive:   #02052757;
+  --color-object-subtle:      #0307353b;
+  --color-object-subtler:     #0f0f851a;
+  --color-object-subtlest:    #5714ff08;
+
+  /* Object Inverse */
+  --color-object-inverse-boldest:     #ffffff;
+  --color-object-inverse-bolder:      #e7e7f3;
+  --color-object-inverse-bold:        #c5c6d1;
+  --color-object-inverse-normal:      #9c9da8;
+  --color-object-inverse-neutral:     #eeeffc7d;
+  --color-object-inverse-alternative: #eef0fc5e;
+  --color-object-inverse-assistive:   #eef0fb42;
+  --color-object-inverse-subtle:      #e5e7f636;
+  --color-object-inverse-subtler:     #e2f0f814;
+  --color-object-inverse-subtlest:    #e0e2eb05;
+
+  /* ============================================================
+     Semantic Colors — Surface
+     ============================================================ */
+  --color-surface-shallowest: #ffffff;
+  --color-surface-shallower:  #ffffff;
+  --color-surface-shallow:    #ffffff;
+  --color-surface-standard:   #ffffff;
+  --color-surface-deep:       #faf8ff;
+  --color-surface-deeper:     #f2f3ff;
+  --color-surface-deepest:    #ecedf9;
+
+  /* Surface Inverse */
+  --color-surface-inverse-shallowest: #393b44;
+  --color-surface-inverse-shallower:  #292c35;
+  --color-surface-inverse-shallow:    #21232c;
+  --color-surface-inverse-standard:   #191b24;
+  --color-surface-inverse-deep:       #1d1f28;
+  --color-surface-inverse-deeper:     #21232c;
+  --color-surface-inverse-deepest:    #252830;
+
+  /* ============================================================
+     Semantic Colors — Stroke
+     ============================================================ */
+  --color-stroke-bold:        #50525c;
+  --color-stroke-normal:      #757681;
+  --color-stroke-neutral:     #9c9da8;
+  --color-stroke-alternative: #b7b8c3;
+  --color-stroke-subtle:      #e1e2ee;
+  --color-stroke-subtler:     #ecedf9;
+  --color-stroke-assistive:   #d3d4df;
+
+  /* Stroke Alpha */
+  --color-stroke-alpha-bold:        #010413b0;
+  --color-stroke-alpha-normal:      #04061a8c;
+  --color-stroke-alpha-neutral:     #01042363;
+  --color-stroke-alpha-alternative: #070a314a;
+  --color-stroke-alpha-subtle:      #050c711f;
+  --color-stroke-alpha-assistive:   #0b104c2e;
+  --color-stroke-alpha-subtler:     #121db514;
+
+  /* ============================================================
+     Semantic Colors — Fill
+     ============================================================ */
+  --color-fill-boldest:    #191b24;
+  --color-fill-bolder:     #292c35;
+  --color-fill-bold:       #444650;
+  --color-fill-normal:     #5c5e68;
+  --color-fill-neutral:    #04061a8c;
+  --color-fill-alternative: #00031f70;
+  --color-fill-assistive:  #02052757;
+  --color-fill-subtle:     #0307353b;
+  --color-fill-subtler:    #0f0f851a;
+  --color-fill-subtlest:   #5714ff08;
+
+  /* ============================================================
+     Semantic Colors — Accent (Brand Blue)
+     ============================================================ */
+  --color-accent-bolder:      #001d83;
+  --color-accent-bold:        #0031c5;
+  --color-accent-normal:      #2a4de2;
+  --color-accent-neutral:     #4a68fc;
+  --color-accent-alternative: #7087ff;
+  --color-accent-assistive:   #95a6ff;
+  --color-accent-subtle:      #bac3ff;
+  --color-accent-subtler:     #e5e6ff;
+  --color-accent-subtlest:    #fbf8ff;
+
+  /* Accent Alpha */
+  --color-accent-alpha-assistive: #3b5aef8a;
+  --color-accent-alpha-subtle:    #3b5aef5c;
+  --color-accent-alpha-subtler:   #3b5aef29;
+  --color-accent-alpha-subtlest:  #3b5aef0d;
+
+  /* ============================================================
+     Semantic Colors — Curtain / Overlay
+     ============================================================ */
+  --color-curtain-bright: #ffffff3b;
+  --color-curtain-dim:    #191b243b;
+  --color-curtain-dimmer: #191b2470;
+
+  /* ============================================================
+     Semantic Colors — Interaction
+     ============================================================ */
+  --color-interaction-bold:      #191b24;
+  --color-interaction-normal:    #50525c;
+  --color-interaction-assistive: #8f909b;
+  --color-interaction-subtle:    #b7b8c3;
+  --color-interaction-focus:     #7087ff;
+
+  /* ============================================================
+     Semantic Colors — Feedback / Positive
+     ============================================================ */
+  --color-feedback-positive-bolder:      #003412;
+  --color-feedback-positive-bold:        #005321;
+  --color-feedback-positive-normal:      #00b652;
+  --color-feedback-positive-neutral:     #008a3c;
+  --color-feedback-positive-alternative: #00a74b;
+  --color-feedback-positive-assistive:   #21c45d;
+  --color-feedback-positive-subtle:      #4ae176;
+  --color-feedback-positive-subtler:     #95ffa6;
+
+  /* ============================================================
+     Semantic Colors — Feedback / Destructive
+     ============================================================ */
+  --color-feedback-destructive-bolder:      #600008;
+  --color-feedback-destructive-bold:        #930012;
+  --color-feedback-destructive-normal:      #ba1a22;
+  --color-feedback-destructive-neutral:     #dd3737;
+  --color-feedback-destructive-alternative: #ff5450;
+  --color-feedback-destructive-assistive:   #ff8981;
+  --color-feedback-destructive-subtle:      #ffb3ad;
+  --color-feedback-destructive-subtler:     #ffe2df;
+
+  /* ============================================================
+     Semantic Colors — Feedback / Notifying
+     ============================================================ */
+  --color-feedback-notifying-bolder:      #4e1d00;
+  --color-feedback-notifying-bold:        #783100;
+  --color-feedback-notifying-normal:      #9e4300;
+  --color-feedback-notifying-neutral:     #c55500;
+  --color-feedback-notifying-alternative: #ec690a;
+  --color-feedback-notifying-assistive:   #ff8d4c;
+  --color-feedback-notifying-subtle:      #ffb691;
+  --color-feedback-notifying-subtler:     #ffe2d6;
+
+  /* ============================================================
+     System Colors
+     ============================================================ */
+  --color-system-white: #ffffff;
+  --color-system-black: #000000;
+
+  /* ============================================================
+     Typography
+     ============================================================ */
+  --font-family-pretendard: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-family-d2coding: "D2Coding", "D2 coding", Consolas, monospace;
+
+  /* Font Sizes */
+  --font-size-title-1: 20px;
+  --font-size-title-2: 24px;
+  --font-size-title-3: 28px;
+  --font-size-title-4: 32px;
+  --font-size-body-2xs: 13px;
+  --font-size-body-sm:  15px;
+  --font-size-body-md:  16px;
+  --font-size-label-xs: 12px;
+  --font-size-label-sm: 13px;
+  --font-size-label-md: 15px;
+  --font-size-label-lg: 16px;
+  --font-size-syntax-xs: 12px;
+  --font-size-syntax-sm: 13px;
+  --font-size-syntax-lg: 16px;
+
+  /* Font Weights */
+  --font-weight-title-normal:  570;
+  --font-weight-title-bold:    620;
+  --font-weight-body-normal:   400;
+  --font-weight-body-bold:     430;
+  --font-weight-label-subtle:  400;
+  --font-weight-label-normal:  450;
+  --font-weight-label-bold:    500;
+  --font-weight-syntax-normal: 400;
+
+  /* Line Heights */
+  --line-height-title-1:    26px;
+  --line-height-title-2:    31.2px;
+  --line-height-title-3:    36.4px;
+  --line-height-title-4:    41.6px;
+  --line-height-body-2xs:   20.8px;
+  --line-height-body-sm:    24px;
+  --line-height-body-md:    25.6px;
+  --line-height-label-xs:   18px;
+  --line-height-label-sm:   19.5px;
+  --line-height-label-md:   22.5px;
+  --line-height-label-lg:   24px;
+  --line-height-syntax-xs:  20.4px;
+  --line-height-syntax-sm:  22.1px;
+  --line-height-syntax-lg:  27.2px;
+
+  /* Letter Spacing */
+  --letter-spacing-title-1:    -0.22px;
+  --letter-spacing-title-2:    -0.36px;
+  --letter-spacing-title-3:    -0.48px;
+  --letter-spacing-title-4:    -0.64px;
+  --letter-spacing-body-2xs:   0.08px;
+  --letter-spacing-body-sm:    0.056px;
+  --letter-spacing-body-md:    0.045px;
+  --letter-spacing-label-xs:   -0.05px;
+  --letter-spacing-label-sm:   -0.08px;
+  --letter-spacing-label-md:   -0.12px;
+  --letter-spacing-label-lg:   -0.16px;
+  --letter-spacing-syntax-xs:  0px;
+  --letter-spacing-syntax-sm:  0px;
+  --letter-spacing-syntax-lg:  0px;
+
+  /* ============================================================
+     Spacing
+     ============================================================ */
+  --spacing-0:   0px;
+  --spacing-1:   1px;
+  --spacing-2:   2px;
+  --spacing-4:   4px;
+  --spacing-6:   6px;
+  --spacing-8:   8px;
+  --spacing-10:  10px;
+  --spacing-12:  12px;
+  --spacing-16:  16px;
+  --spacing-20:  20px;
+  --spacing-24:  24px;
+  --spacing-32:  32px;
+  --spacing-40:  40px;
+  --spacing-48:  48px;
+  --spacing-56:  56px;
+  --spacing-64:  64px;
+  --spacing-80:  80px;
+  --spacing-96:  96px;
+  --spacing-120: 120px;
+  --spacing-160: 160px;
+
+  /* ============================================================
+     Border Radius
+     ============================================================ */
+  --radius-0:    0px;
+  --radius-4:    4px;
+  --radius-6:    6px;
+  --radius-8:    8px;
+  --radius-12:   12px;
+  --radius-16:   16px;
+  --radius-full: 9999px;
+
+  /* ============================================================
+     Stroke / Border Width
+     ============================================================ */
+  --stroke-none: 0px;
+  --stroke-1:    1px;
+  --stroke-2:    2px;
+  --stroke-3:    3px;
+  --stroke-6:    6px;
+
+  /* ============================================================
+     Shadow / Elevation
+     ============================================================ */
+  --shadow-embossed: 0 2px 4px #191b240a, 0 0px 2px #191b2405;
+  --shadow-floated:  0 4px 8px #191b241f, 0 3px 4px #191b2414, 0 0px 2px #191b240a;
+  --shadow-overlay:  0 8px 16px #191b2429, 0 3px 8px #191b241f, 0 0px 4px #191b2414;
+
+  /* ============================================================
+     Position (Shadow offset / Layout)
+     ============================================================ */
+  --position-0: 0px;
+  --position-2: 2px;
+  --position-3: 3px;
+  --position-4: 4px;
+  --position-8: 8px;
+
+  /* ============================================================
+     Margin (Page / Container)
+     ============================================================ */
+  --margin-md: 24px;
+  --margin-lg: 28px;
+}
+
+/* ============================================================
+   Dark Mode — Semantic Overrides
+   ============================================================ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Object */
+    --color-object-boldest:     #ffffff;
+    --color-object-bolder:      #e7e7f3;
+    --color-object-bold:        #c5c6d1;
+    --color-object-normal:      #9c9da8;
+    --color-object-neutral:     #eeeffc7d;
+    --color-object-alternative: #eef0fc5e;
+    --color-object-assistive:   #eef0fb42;
+    --color-object-subtle:      #e5e7f636;
+    --color-object-subtler:     #e2f0f814;
+    --color-object-subtlest:    #e0e2eb05;
+
+    /* Surface */
+    --color-surface-shallowest: #393b44;
+    --color-surface-shallower:  #292c35;
+    --color-surface-shallow:    #21232c;
+    --color-surface-standard:   #191b24;
+    --color-surface-deep:       #1d1f28;
+    --color-surface-deeper:     #21232c;
+    --color-surface-deepest:    #252830;
+
+    /* Stroke */
+    --color-stroke-bold:        #a9aab6;
+    --color-stroke-normal:      #81838e;
+    --color-stroke-neutral:     #5c5e68;
+    --color-stroke-alternative: #444650;
+    --color-stroke-subtle:      #2e3039;
+    --color-stroke-subtler:     #252830;
+    --color-stroke-assistive:   #393b44;
+
+    /* Fill */
+    --color-fill-boldest:    #ffffff;
+    --color-fill-bolder:     #e7e7f3;
+    --color-fill-bold:       #c5c6d1;
+    --color-fill-normal:     #9c9da8;
+    --color-fill-neutral:    #eeeffc7d;
+    --color-fill-alternative: #eef0fc5e;
+    --color-fill-assistive:  #eef0fb42;
+    --color-fill-subtle:     #e5e7f636;
+    --color-fill-subtler:    #e2f0f814;
+    --color-fill-subtlest:   #e0e2eb05;
+
+    /* Accent Inverse */
+    --color-accent-bolder:      #e5e6ff;
+    --color-accent-bold:        #bac3ff;
+    --color-accent-normal:      #8397ff;
+    --color-accent-neutral:     #5d78ff;
+    --color-accent-alternative: #3b5aef;
+    --color-accent-assistive:   #163ed6;
+    --color-accent-subtle:      #0031c5;
+    --color-accent-subtler:     #001d83;
+    --color-accent-subtlest:    #001463;
+
+    /* Accent Alpha Inverse */
+    --color-accent-alpha-assistive: #7087ff8a;
+    --color-accent-alpha-subtle:    #7087ff5c;
+    --color-accent-alpha-subtler:   #7087ff29;
+    --color-accent-alpha-subtlest:  #7087ff0d;
+
+    /* Interaction Inverse */
+    --color-interaction-bold:      #ffffff;
+    --color-interaction-normal:    #a9aab6;
+    --color-interaction-assistive: #686a74;
+    --color-interaction-subtle:    #444650;
+    --color-interaction-focus:     #4a68fc;
+  }
+}
+
+/* ============================================================
+   Dark Mode — data-theme="dark" (수동 다크모드)
+   ============================================================ */
+[data-theme="dark"] {
+  --color-object-boldest:     #ffffff;
+  --color-object-bolder:      #e7e7f3;
+  --color-object-bold:        #c5c6d1;
+  --color-object-normal:      #9c9da8;
+  --color-object-neutral:     #eeeffc7d;
+  --color-object-alternative: #eef0fc5e;
+  --color-object-assistive:   #eef0fb42;
+  --color-object-subtle:      #e5e7f636;
+  --color-object-subtler:     #e2f0f814;
+  --color-object-subtlest:    #e0e2eb05;
+
+  --color-surface-shallowest: #393b44;
+  --color-surface-shallower:  #292c35;
+  --color-surface-shallow:    #21232c;
+  --color-surface-standard:   #191b24;
+  --color-surface-deep:       #1d1f28;
+  --color-surface-deeper:     #21232c;
+  --color-surface-deepest:    #252830;
+
+  --color-stroke-bold:        #a9aab6;
+  --color-stroke-normal:      #81838e;
+  --color-stroke-neutral:     #5c5e68;
+  --color-stroke-alternative: #444650;
+  --color-stroke-subtle:      #2e3039;
+  --color-stroke-subtler:     #252830;
+  --color-stroke-assistive:   #393b44;
+
+  --color-fill-boldest:    #ffffff;
+  --color-fill-bolder:     #e7e7f3;
+  --color-fill-bold:       #c5c6d1;
+  --color-fill-normal:     #9c9da8;
+  --color-fill-neutral:    #eeeffc7d;
+  --color-fill-alternative: #eef0fc5e;
+  --color-fill-assistive:  #eef0fb42;
+  --color-fill-subtle:     #e5e7f636;
+  --color-fill-subtler:    #e2f0f814;
+  --color-fill-subtlest:   #e0e2eb05;
+
+  --color-accent-bolder:      #e5e6ff;
+  --color-accent-bold:        #bac3ff;
+  --color-accent-normal:      #8397ff;
+  --color-accent-neutral:     #5d78ff;
+  --color-accent-alternative: #3b5aef;
+  --color-accent-assistive:   #163ed6;
+  --color-accent-subtle:      #0031c5;
+  --color-accent-subtler:     #001d83;
+  --color-accent-subtlest:    #001463;
+
+  --color-accent-alpha-assistive: #7087ff8a;
+  --color-accent-alpha-subtle:    #7087ff5c;
+  --color-accent-alpha-subtler:   #7087ff29;
+  --color-accent-alpha-subtlest:  #7087ff0d;
+
+  --color-interaction-bold:      #ffffff;
+  --color-interaction-normal:    #a9aab6;
+  --color-interaction-assistive: #686a74;
+  --color-interaction-subtle:    #444650;
+  --color-interaction-focus:     #4a68fc;
+}
+
+/* ============================================================
+   Utility Classes
+   ============================================================ */
+
+/* Typography */
+.text-title-1 {
+  font-family: var(--font-family-pretendard);
+  font-size: var(--font-size-title-1);
+  font-weight: var(--font-weight-title-normal);
+  line-height: var(--line-height-title-1);
+  letter-spacing: var(--letter-spacing-title-1);
+}
+.text-title-2 {
+  font-family: var(--font-family-pretendard);
+  font-size: var(--font-size-title-2);
+  font-weight: var(--font-weight-title-normal);
+  line-height: var(--line-height-title-2);
+  letter-spacing: var(--letter-spacing-title-2);
+}
+.text-title-3 {
+  font-family: var(--font-family-pretendard);
+  font-size: var(--font-size-title-3);
+  font-weight: var(--font-weight-title-bold);
+  line-height: var(--line-height-title-3);
+  letter-spacing: var(--letter-spacing-title-3);
+}
+.text-title-4 {
+  font-family: var(--font-family-pretendard);
+  font-size: var(--font-size-title-4);
+  font-weight: var(--font-weight-title-bold);
+  line-height: var(--line-height-title-4);
+  letter-spacing: var(--letter-spacing-title-4);
+}
+.text-body-2xs {
+  font-family: var(--font-family-pretendard);
+  font-size: var(--font-size-body-2xs);
+  font-weight: var(--font-weight-body-normal);
+  line-height: var(--line-height-body-2xs);
+  letter-spacing: var(--letter-spacing-body-2xs);
+}
+.text-body-sm {
+  font-family: var(--font-family-pretendard);
+  font-size: var(--font-size-body-sm);
+  font-weight: var(--font-weight-body-normal);
+  line-height: var(--line-height-body-sm);
+  letter-spacing: var(--letter-spacing-body-sm);
+}
+.text-body-md {
+  font-family: var(--font-family-pretendard);
+  font-size: var(--font-size-body-md);
+  font-weight: var(--font-weight-body-normal);
+  line-height: var(--line-height-body-md);
+  letter-spacing: var(--letter-spacing-body-md);
+}
+.text-label-xs {
+  font-family: var(--font-family-pretendard);
+  font-size: var(--font-size-label-xs);
+  font-weight: var(--font-weight-label-subtle);
+  line-height: var(--line-height-label-xs);
+  letter-spacing: var(--letter-spacing-label-xs);
+}
+.text-label-sm {
+  font-family: var(--font-family-pretendard);
+  font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-label-subtle);
+  line-height: var(--line-height-label-sm);
+  letter-spacing: var(--letter-spacing-label-sm);
+}
+.text-label-md {
+  font-family: var(--font-family-pretendard);
+  font-size: var(--font-size-label-md);
+  font-weight: var(--font-weight-label-subtle);
+  line-height: var(--line-height-label-md);
+  letter-spacing: var(--letter-spacing-label-md);
+}
+.text-label-lg {
+  font-family: var(--font-family-pretendard);
+  font-size: var(--font-size-label-lg);
+  font-weight: var(--font-weight-label-bold);
+  line-height: var(--line-height-label-lg);
+  letter-spacing: var(--letter-spacing-label-lg);
+}
+.text-syntax-xs {
+  font-family: var(--font-family-d2coding);
+  font-size: var(--font-size-syntax-xs);
+  font-weight: var(--font-weight-syntax-normal);
+  line-height: var(--line-height-syntax-xs);
+  letter-spacing: var(--letter-spacing-syntax-xs);
+}
+.text-syntax-sm {
+  font-family: var(--font-family-d2coding);
+  font-size: var(--font-size-syntax-sm);
+  font-weight: var(--font-weight-syntax-normal);
+  line-height: var(--line-height-syntax-sm);
+  letter-spacing: var(--letter-spacing-syntax-sm);
+}
+.text-syntax-lg {
+  font-family: var(--font-family-d2coding);
+  font-size: var(--font-size-syntax-lg);
+  font-weight: var(--font-weight-syntax-normal);
+  line-height: var(--line-height-syntax-lg);
+  letter-spacing: var(--letter-spacing-syntax-lg);
+}
