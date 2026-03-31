@@ -1,0 +1,52 @@
+{
+  "name": "@aquaman122/design-system",
+  "version": "0.1.0",
+  "description": "네일사이트 디자인 시스템 - 색상, 타이포그래피, 스페이싱 토큰",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./css": "./dist/css/variables.css",
+    "./tokens": {
+      "import": "./dist/tokens/index.js",
+      "types": "./dist/tokens/index.d.ts"
+    },
+    "./guidelines": {
+      "import": "./dist/guidelines/index.js",
+      "types": "./dist/guidelines/index.d.ts"
+    },
+    "./components": {
+      "import": "./dist/components/index.js",
+      "types": "./dist/components/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc && mkdir -p dist/css && cp src/css/*.css dist/css/",
+    "dev": "tsc --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.28",
+    "@types/react-dom": "^18.3.7",
+    "typescript": "^5.9.3"
+  },
+  "keywords": [
+    "design-system",
+    "tokens",
+    "colors",
+    "typography"
+  ],
+  "license": "MIT"
+}
