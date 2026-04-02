@@ -1,5 +1,707 @@
 /**
- * Design System CSS — 진입점
- * @aquaman122/design-system/css
+ * Design System CSS — Tailwind CSS v4 진입점
+ * @aquaman122/design-system/tailwind
+ *
+ * 사용법: import '@aquaman122/design-system/tailwind' (Tailwind v4 필요)
+ * CSS 변수만 필요한 경우: import '@aquaman122/design-system/css'
  */
+@import "tailwindcss";
 @import "./variables.css";
+
+/* ============================================================
+   Dark Mode Configuration
+   class="dark" 또는 data-theme="dark" 속성 지원
+   ============================================================ */
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+/* ============================================================
+   Tailwind Theme (CSS-first, v4 방식)
+   @theme inline = 기존 CSS 변수를 참조, :root 중복 생성 없음
+   ============================================================ */
+@theme inline {
+  /* ----------------------------------------------------------
+     Font Family
+     ---------------------------------------------------------- */
+  --font-pretendard: var(--font-family-pretendard);
+  --font-d2coding:   var(--font-family-d2coding);
+
+  /* ----------------------------------------------------------
+     Font Weight
+     ---------------------------------------------------------- */
+  --font-weight-title-normal:  var(--font-weight-title-normal);
+  --font-weight-title-bold:    var(--font-weight-title-bold);
+  --font-weight-body-normal:   var(--font-weight-body-normal);
+  --font-weight-body-bold:     var(--font-weight-body-bold);
+  --font-weight-label-subtle:  var(--font-weight-label-subtle);
+  --font-weight-label-normal:  var(--font-weight-label-normal);
+  --font-weight-label-bold:    var(--font-weight-label-bold);
+  --font-weight-syntax-normal: var(--font-weight-syntax-normal);
+
+  /* ----------------------------------------------------------
+     Text Scale (Font Size + Line Height + Letter Spacing)
+     --text-{name}                  → font-size
+     --text-{name}--line-height     → line-height
+     --text-{name}--letter-spacing  → letter-spacing
+     ---------------------------------------------------------- */
+  --text-title-1: var(--font-size-title-1);
+  --text-title-1--line-height:    var(--line-height-title-1);
+  --text-title-1--letter-spacing: var(--letter-spacing-title-1);
+
+  --text-title-2: var(--font-size-title-2);
+  --text-title-2--line-height:    var(--line-height-title-2);
+  --text-title-2--letter-spacing: var(--letter-spacing-title-2);
+
+  --text-title-3: var(--font-size-title-3);
+  --text-title-3--line-height:    var(--line-height-title-3);
+  --text-title-3--letter-spacing: var(--letter-spacing-title-3);
+
+  --text-title-4: var(--font-size-title-4);
+  --text-title-4--line-height:    var(--line-height-title-4);
+  --text-title-4--letter-spacing: var(--letter-spacing-title-4);
+
+  --text-body-2xs: var(--font-size-body-2xs);
+  --text-body-2xs--line-height:    var(--line-height-body-2xs);
+  --text-body-2xs--letter-spacing: var(--letter-spacing-body-2xs);
+
+  --text-body-sm: var(--font-size-body-sm);
+  --text-body-sm--line-height:    var(--line-height-body-sm);
+  --text-body-sm--letter-spacing: var(--letter-spacing-body-sm);
+
+  --text-body-md: var(--font-size-body-md);
+  --text-body-md--line-height:    var(--line-height-body-md);
+  --text-body-md--letter-spacing: var(--letter-spacing-body-md);
+
+  --text-label-xs: var(--font-size-label-xs);
+  --text-label-xs--line-height:    var(--line-height-label-xs);
+  --text-label-xs--letter-spacing: var(--letter-spacing-label-xs);
+
+  --text-label-sm: var(--font-size-label-sm);
+  --text-label-sm--line-height:    var(--line-height-label-sm);
+  --text-label-sm--letter-spacing: var(--letter-spacing-label-sm);
+
+  --text-label-md: var(--font-size-label-md);
+  --text-label-md--line-height:    var(--line-height-label-md);
+  --text-label-md--letter-spacing: var(--letter-spacing-label-md);
+
+  --text-label-lg: var(--font-size-label-lg);
+  --text-label-lg--line-height:    var(--line-height-label-lg);
+  --text-label-lg--letter-spacing: var(--letter-spacing-label-lg);
+
+  --text-syntax-xs: var(--font-size-syntax-xs);
+  --text-syntax-xs--line-height:    var(--line-height-syntax-xs);
+  --text-syntax-xs--letter-spacing: var(--letter-spacing-syntax-xs);
+
+  --text-syntax-sm: var(--font-size-syntax-sm);
+  --text-syntax-sm--line-height:    var(--line-height-syntax-sm);
+  --text-syntax-sm--letter-spacing: var(--letter-spacing-syntax-sm);
+
+  --text-syntax-lg: var(--font-size-syntax-lg);
+  --text-syntax-lg--line-height:    var(--line-height-syntax-lg);
+  --text-syntax-lg--letter-spacing: var(--letter-spacing-syntax-lg);
+
+  /* ----------------------------------------------------------
+     Colors — Primitive Palettes
+     ---------------------------------------------------------- */
+  /* Red */
+  --color-red-20:  var(--color-red-20);
+  --color-red-40:  var(--color-red-40);
+  --color-red-60:  var(--color-red-60);
+  --color-red-80:  var(--color-red-80);
+  --color-red-100: var(--color-red-100);
+  --color-red-150: var(--color-red-150);
+  --color-red-200: var(--color-red-200);
+  --color-red-250: var(--color-red-250);
+  --color-red-300: var(--color-red-300);
+  --color-red-350: var(--color-red-350);
+  --color-red-400: var(--color-red-400);
+  --color-red-450: var(--color-red-450);
+  --color-red-500: var(--color-red-500);
+  --color-red-550: var(--color-red-550);
+  --color-red-600: var(--color-red-600);
+  --color-red-650: var(--color-red-650);
+  --color-red-700: var(--color-red-700);
+  --color-red-750: var(--color-red-750);
+  --color-red-800: var(--color-red-800);
+  --color-red-820: var(--color-red-820);
+  --color-red-840: var(--color-red-840);
+  --color-red-860: var(--color-red-860);
+  --color-red-880: var(--color-red-880);
+  --color-red-900: var(--color-red-900);
+
+  /* Orange */
+  --color-orange-20:  var(--color-orange-20);
+  --color-orange-40:  var(--color-orange-40);
+  --color-orange-60:  var(--color-orange-60);
+  --color-orange-80:  var(--color-orange-80);
+  --color-orange-100: var(--color-orange-100);
+  --color-orange-150: var(--color-orange-150);
+  --color-orange-200: var(--color-orange-200);
+  --color-orange-250: var(--color-orange-250);
+  --color-orange-300: var(--color-orange-300);
+  --color-orange-350: var(--color-orange-350);
+  --color-orange-400: var(--color-orange-400);
+  --color-orange-450: var(--color-orange-450);
+  --color-orange-500: var(--color-orange-500);
+  --color-orange-550: var(--color-orange-550);
+  --color-orange-600: var(--color-orange-600);
+  --color-orange-650: var(--color-orange-650);
+  --color-orange-700: var(--color-orange-700);
+  --color-orange-750: var(--color-orange-750);
+  --color-orange-800: var(--color-orange-800);
+  --color-orange-820: var(--color-orange-820);
+  --color-orange-840: var(--color-orange-840);
+  --color-orange-860: var(--color-orange-860);
+  --color-orange-880: var(--color-orange-880);
+  --color-orange-900: var(--color-orange-900);
+
+  /* Amber */
+  --color-amber-20:  var(--color-amber-20);
+  --color-amber-40:  var(--color-amber-40);
+  --color-amber-60:  var(--color-amber-60);
+  --color-amber-80:  var(--color-amber-80);
+  --color-amber-100: var(--color-amber-100);
+  --color-amber-150: var(--color-amber-150);
+  --color-amber-200: var(--color-amber-200);
+  --color-amber-250: var(--color-amber-250);
+  --color-amber-300: var(--color-amber-300);
+  --color-amber-350: var(--color-amber-350);
+  --color-amber-400: var(--color-amber-400);
+  --color-amber-450: var(--color-amber-450);
+  --color-amber-500: var(--color-amber-500);
+  --color-amber-550: var(--color-amber-550);
+  --color-amber-600: var(--color-amber-600);
+  --color-amber-650: var(--color-amber-650);
+  --color-amber-700: var(--color-amber-700);
+  --color-amber-750: var(--color-amber-750);
+  --color-amber-800: var(--color-amber-800);
+  --color-amber-820: var(--color-amber-820);
+  --color-amber-840: var(--color-amber-840);
+  --color-amber-860: var(--color-amber-860);
+  --color-amber-880: var(--color-amber-880);
+  --color-amber-900: var(--color-amber-900);
+
+  /* Yellow */
+  --color-yellow-20:  var(--color-yellow-20);
+  --color-yellow-40:  var(--color-yellow-40);
+  --color-yellow-60:  var(--color-yellow-60);
+  --color-yellow-80:  var(--color-yellow-80);
+  --color-yellow-100: var(--color-yellow-100);
+  --color-yellow-150: var(--color-yellow-150);
+  --color-yellow-200: var(--color-yellow-200);
+  --color-yellow-250: var(--color-yellow-250);
+  --color-yellow-300: var(--color-yellow-300);
+  --color-yellow-350: var(--color-yellow-350);
+  --color-yellow-400: var(--color-yellow-400);
+  --color-yellow-450: var(--color-yellow-450);
+  --color-yellow-500: var(--color-yellow-500);
+  --color-yellow-550: var(--color-yellow-550);
+  --color-yellow-600: var(--color-yellow-600);
+  --color-yellow-650: var(--color-yellow-650);
+  --color-yellow-700: var(--color-yellow-700);
+  --color-yellow-750: var(--color-yellow-750);
+  --color-yellow-800: var(--color-yellow-800);
+  --color-yellow-820: var(--color-yellow-820);
+  --color-yellow-840: var(--color-yellow-840);
+  --color-yellow-860: var(--color-yellow-860);
+  --color-yellow-880: var(--color-yellow-880);
+  --color-yellow-900: var(--color-yellow-900);
+
+  /* Lime */
+  --color-lime-20:  var(--color-lime-20);
+  --color-lime-40:  var(--color-lime-40);
+  --color-lime-60:  var(--color-lime-60);
+  --color-lime-80:  var(--color-lime-80);
+  --color-lime-100: var(--color-lime-100);
+  --color-lime-150: var(--color-lime-150);
+  --color-lime-200: var(--color-lime-200);
+  --color-lime-250: var(--color-lime-250);
+  --color-lime-300: var(--color-lime-300);
+  --color-lime-350: var(--color-lime-350);
+  --color-lime-400: var(--color-lime-400);
+  --color-lime-450: var(--color-lime-450);
+  --color-lime-500: var(--color-lime-500);
+  --color-lime-550: var(--color-lime-550);
+  --color-lime-600: var(--color-lime-600);
+  --color-lime-650: var(--color-lime-650);
+  --color-lime-700: var(--color-lime-700);
+  --color-lime-750: var(--color-lime-750);
+  --color-lime-800: var(--color-lime-800);
+  --color-lime-820: var(--color-lime-820);
+  --color-lime-840: var(--color-lime-840);
+  --color-lime-860: var(--color-lime-860);
+  --color-lime-880: var(--color-lime-880);
+  --color-lime-900: var(--color-lime-900);
+
+  /* Green */
+  --color-green-20:  var(--color-green-20);
+  --color-green-40:  var(--color-green-40);
+  --color-green-60:  var(--color-green-60);
+  --color-green-80:  var(--color-green-80);
+  --color-green-100: var(--color-green-100);
+  --color-green-150: var(--color-green-150);
+  --color-green-200: var(--color-green-200);
+  --color-green-250: var(--color-green-250);
+  --color-green-300: var(--color-green-300);
+  --color-green-350: var(--color-green-350);
+  --color-green-400: var(--color-green-400);
+  --color-green-450: var(--color-green-450);
+  --color-green-500: var(--color-green-500);
+  --color-green-550: var(--color-green-550);
+  --color-green-600: var(--color-green-600);
+  --color-green-650: var(--color-green-650);
+  --color-green-700: var(--color-green-700);
+  --color-green-750: var(--color-green-750);
+  --color-green-800: var(--color-green-800);
+  --color-green-820: var(--color-green-820);
+  --color-green-840: var(--color-green-840);
+  --color-green-860: var(--color-green-860);
+  --color-green-880: var(--color-green-880);
+  --color-green-900: var(--color-green-900);
+
+  /* Emerald */
+  --color-emerald-20:  var(--color-emerald-20);
+  --color-emerald-40:  var(--color-emerald-40);
+  --color-emerald-60:  var(--color-emerald-60);
+  --color-emerald-80:  var(--color-emerald-80);
+  --color-emerald-100: var(--color-emerald-100);
+  --color-emerald-150: var(--color-emerald-150);
+  --color-emerald-200: var(--color-emerald-200);
+  --color-emerald-250: var(--color-emerald-250);
+  --color-emerald-300: var(--color-emerald-300);
+  --color-emerald-350: var(--color-emerald-350);
+  --color-emerald-400: var(--color-emerald-400);
+  --color-emerald-450: var(--color-emerald-450);
+  --color-emerald-500: var(--color-emerald-500);
+  --color-emerald-550: var(--color-emerald-550);
+  --color-emerald-600: var(--color-emerald-600);
+  --color-emerald-650: var(--color-emerald-650);
+  --color-emerald-700: var(--color-emerald-700);
+  --color-emerald-750: var(--color-emerald-750);
+  --color-emerald-800: var(--color-emerald-800);
+  --color-emerald-820: var(--color-emerald-820);
+  --color-emerald-840: var(--color-emerald-840);
+  --color-emerald-860: var(--color-emerald-860);
+  --color-emerald-880: var(--color-emerald-880);
+  --color-emerald-900: var(--color-emerald-900);
+
+  /* Teal */
+  --color-teal-20:  var(--color-teal-20);
+  --color-teal-40:  var(--color-teal-40);
+  --color-teal-60:  var(--color-teal-60);
+  --color-teal-80:  var(--color-teal-80);
+  --color-teal-100: var(--color-teal-100);
+  --color-teal-150: var(--color-teal-150);
+  --color-teal-200: var(--color-teal-200);
+  --color-teal-250: var(--color-teal-250);
+  --color-teal-300: var(--color-teal-300);
+  --color-teal-350: var(--color-teal-350);
+  --color-teal-400: var(--color-teal-400);
+  --color-teal-450: var(--color-teal-450);
+  --color-teal-500: var(--color-teal-500);
+  --color-teal-550: var(--color-teal-550);
+  --color-teal-600: var(--color-teal-600);
+  --color-teal-650: var(--color-teal-650);
+  --color-teal-700: var(--color-teal-700);
+  --color-teal-750: var(--color-teal-750);
+  --color-teal-800: var(--color-teal-800);
+  --color-teal-820: var(--color-teal-820);
+  --color-teal-840: var(--color-teal-840);
+  --color-teal-860: var(--color-teal-860);
+  --color-teal-880: var(--color-teal-880);
+  --color-teal-900: var(--color-teal-900);
+
+  /* Cyan */
+  --color-cyan-20:  var(--color-cyan-20);
+  --color-cyan-40:  var(--color-cyan-40);
+  --color-cyan-60:  var(--color-cyan-60);
+  --color-cyan-80:  var(--color-cyan-80);
+  --color-cyan-100: var(--color-cyan-100);
+  --color-cyan-150: var(--color-cyan-150);
+  --color-cyan-200: var(--color-cyan-200);
+  --color-cyan-250: var(--color-cyan-250);
+  --color-cyan-300: var(--color-cyan-300);
+  --color-cyan-350: var(--color-cyan-350);
+  --color-cyan-400: var(--color-cyan-400);
+  --color-cyan-450: var(--color-cyan-450);
+  --color-cyan-500: var(--color-cyan-500);
+  --color-cyan-550: var(--color-cyan-550);
+  --color-cyan-600: var(--color-cyan-600);
+  --color-cyan-650: var(--color-cyan-650);
+  --color-cyan-700: var(--color-cyan-700);
+  --color-cyan-750: var(--color-cyan-750);
+  --color-cyan-800: var(--color-cyan-800);
+  --color-cyan-820: var(--color-cyan-820);
+  --color-cyan-840: var(--color-cyan-840);
+  --color-cyan-860: var(--color-cyan-860);
+  --color-cyan-880: var(--color-cyan-880);
+  --color-cyan-900: var(--color-cyan-900);
+
+  /* Sky */
+  --color-sky-20:  var(--color-sky-20);
+  --color-sky-40:  var(--color-sky-40);
+  --color-sky-60:  var(--color-sky-60);
+  --color-sky-80:  var(--color-sky-80);
+  --color-sky-100: var(--color-sky-100);
+  --color-sky-150: var(--color-sky-150);
+  --color-sky-200: var(--color-sky-200);
+  --color-sky-250: var(--color-sky-250);
+  --color-sky-300: var(--color-sky-300);
+  --color-sky-350: var(--color-sky-350);
+  --color-sky-400: var(--color-sky-400);
+  --color-sky-450: var(--color-sky-450);
+  --color-sky-500: var(--color-sky-500);
+  --color-sky-550: var(--color-sky-550);
+  --color-sky-600: var(--color-sky-600);
+  --color-sky-650: var(--color-sky-650);
+  --color-sky-700: var(--color-sky-700);
+  --color-sky-750: var(--color-sky-750);
+  --color-sky-800: var(--color-sky-800);
+  --color-sky-820: var(--color-sky-820);
+  --color-sky-840: var(--color-sky-840);
+  --color-sky-860: var(--color-sky-860);
+  --color-sky-880: var(--color-sky-880);
+  --color-sky-900: var(--color-sky-900);
+
+  /* Blue */
+  --color-blue-20:  var(--color-blue-20);
+  --color-blue-40:  var(--color-blue-40);
+  --color-blue-60:  var(--color-blue-60);
+  --color-blue-80:  var(--color-blue-80);
+  --color-blue-100: var(--color-blue-100);
+  --color-blue-150: var(--color-blue-150);
+  --color-blue-200: var(--color-blue-200);
+  --color-blue-250: var(--color-blue-250);
+  --color-blue-300: var(--color-blue-300);
+  --color-blue-350: var(--color-blue-350);
+  --color-blue-400: var(--color-blue-400);
+  --color-blue-450: var(--color-blue-450);
+  --color-blue-500: var(--color-blue-500);
+  --color-blue-550: var(--color-blue-550);
+  --color-blue-600: var(--color-blue-600);
+  --color-blue-650: var(--color-blue-650);
+  --color-blue-700: var(--color-blue-700);
+  --color-blue-750: var(--color-blue-750);
+  --color-blue-800: var(--color-blue-800);
+  --color-blue-820: var(--color-blue-820);
+  --color-blue-840: var(--color-blue-840);
+  --color-blue-860: var(--color-blue-860);
+  --color-blue-880: var(--color-blue-880);
+  --color-blue-900: var(--color-blue-900);
+
+  /* Violet */
+  --color-violet-20:  var(--color-violet-20);
+  --color-violet-40:  var(--color-violet-40);
+  --color-violet-60:  var(--color-violet-60);
+  --color-violet-80:  var(--color-violet-80);
+  --color-violet-100: var(--color-violet-100);
+  --color-violet-150: var(--color-violet-150);
+  --color-violet-200: var(--color-violet-200);
+  --color-violet-250: var(--color-violet-250);
+  --color-violet-300: var(--color-violet-300);
+  --color-violet-350: var(--color-violet-350);
+  --color-violet-400: var(--color-violet-400);
+  --color-violet-450: var(--color-violet-450);
+  --color-violet-500: var(--color-violet-500);
+  --color-violet-550: var(--color-violet-550);
+  --color-violet-600: var(--color-violet-600);
+  --color-violet-650: var(--color-violet-650);
+  --color-violet-700: var(--color-violet-700);
+  --color-violet-750: var(--color-violet-750);
+  --color-violet-800: var(--color-violet-800);
+  --color-violet-820: var(--color-violet-820);
+  --color-violet-840: var(--color-violet-840);
+  --color-violet-860: var(--color-violet-860);
+  --color-violet-880: var(--color-violet-880);
+  --color-violet-900: var(--color-violet-900);
+
+  /* Purple */
+  --color-purple-20:  var(--color-purple-20);
+  --color-purple-40:  var(--color-purple-40);
+  --color-purple-60:  var(--color-purple-60);
+  --color-purple-80:  var(--color-purple-80);
+  --color-purple-100: var(--color-purple-100);
+  --color-purple-150: var(--color-purple-150);
+  --color-purple-200: var(--color-purple-200);
+  --color-purple-250: var(--color-purple-250);
+  --color-purple-300: var(--color-purple-300);
+  --color-purple-350: var(--color-purple-350);
+  --color-purple-400: var(--color-purple-400);
+  --color-purple-450: var(--color-purple-450);
+  --color-purple-500: var(--color-purple-500);
+  --color-purple-550: var(--color-purple-550);
+  --color-purple-600: var(--color-purple-600);
+  --color-purple-650: var(--color-purple-650);
+  --color-purple-700: var(--color-purple-700);
+  --color-purple-750: var(--color-purple-750);
+  --color-purple-800: var(--color-purple-800);
+  --color-purple-820: var(--color-purple-820);
+  --color-purple-840: var(--color-purple-840);
+  --color-purple-860: var(--color-purple-860);
+  --color-purple-880: var(--color-purple-880);
+  --color-purple-900: var(--color-purple-900);
+
+  /* Fuchsia */
+  --color-fuchsia-20:  var(--color-fuchsia-20);
+  --color-fuchsia-40:  var(--color-fuchsia-40);
+  --color-fuchsia-60:  var(--color-fuchsia-60);
+  --color-fuchsia-80:  var(--color-fuchsia-80);
+  --color-fuchsia-100: var(--color-fuchsia-100);
+  --color-fuchsia-150: var(--color-fuchsia-150);
+  --color-fuchsia-200: var(--color-fuchsia-200);
+  --color-fuchsia-250: var(--color-fuchsia-250);
+  --color-fuchsia-300: var(--color-fuchsia-300);
+  --color-fuchsia-350: var(--color-fuchsia-350);
+  --color-fuchsia-400: var(--color-fuchsia-400);
+  --color-fuchsia-450: var(--color-fuchsia-450);
+  --color-fuchsia-500: var(--color-fuchsia-500);
+  --color-fuchsia-550: var(--color-fuchsia-550);
+  --color-fuchsia-600: var(--color-fuchsia-600);
+  --color-fuchsia-650: var(--color-fuchsia-650);
+  --color-fuchsia-700: var(--color-fuchsia-700);
+  --color-fuchsia-750: var(--color-fuchsia-750);
+  --color-fuchsia-800: var(--color-fuchsia-800);
+  --color-fuchsia-820: var(--color-fuchsia-820);
+  --color-fuchsia-840: var(--color-fuchsia-840);
+  --color-fuchsia-860: var(--color-fuchsia-860);
+  --color-fuchsia-880: var(--color-fuchsia-880);
+  --color-fuchsia-900: var(--color-fuchsia-900);
+
+  /* Pink */
+  --color-pink-20:  var(--color-pink-20);
+  --color-pink-40:  var(--color-pink-40);
+  --color-pink-60:  var(--color-pink-60);
+  --color-pink-80:  var(--color-pink-80);
+  --color-pink-100: var(--color-pink-100);
+  --color-pink-150: var(--color-pink-150);
+  --color-pink-200: var(--color-pink-200);
+  --color-pink-250: var(--color-pink-250);
+  --color-pink-300: var(--color-pink-300);
+  --color-pink-350: var(--color-pink-350);
+  --color-pink-400: var(--color-pink-400);
+  --color-pink-450: var(--color-pink-450);
+  --color-pink-500: var(--color-pink-500);
+  --color-pink-550: var(--color-pink-550);
+  --color-pink-600: var(--color-pink-600);
+  --color-pink-650: var(--color-pink-650);
+  --color-pink-700: var(--color-pink-700);
+  --color-pink-750: var(--color-pink-750);
+  --color-pink-800: var(--color-pink-800);
+  --color-pink-820: var(--color-pink-820);
+  --color-pink-840: var(--color-pink-840);
+  --color-pink-860: var(--color-pink-860);
+  --color-pink-880: var(--color-pink-880);
+  --color-pink-900: var(--color-pink-900);
+
+  /* Rose */
+  --color-rose-20:  var(--color-rose-20);
+  --color-rose-40:  var(--color-rose-40);
+  --color-rose-60:  var(--color-rose-60);
+  --color-rose-80:  var(--color-rose-80);
+  --color-rose-100: var(--color-rose-100);
+  --color-rose-150: var(--color-rose-150);
+  --color-rose-200: var(--color-rose-200);
+  --color-rose-250: var(--color-rose-250);
+  --color-rose-300: var(--color-rose-300);
+  --color-rose-350: var(--color-rose-350);
+  --color-rose-400: var(--color-rose-400);
+  --color-rose-450: var(--color-rose-450);
+  --color-rose-500: var(--color-rose-500);
+  --color-rose-550: var(--color-rose-550);
+  --color-rose-600: var(--color-rose-600);
+  --color-rose-650: var(--color-rose-650);
+  --color-rose-700: var(--color-rose-700);
+  --color-rose-750: var(--color-rose-750);
+  --color-rose-800: var(--color-rose-800);
+  --color-rose-820: var(--color-rose-820);
+  --color-rose-840: var(--color-rose-840);
+  --color-rose-860: var(--color-rose-860);
+  --color-rose-880: var(--color-rose-880);
+  --color-rose-900: var(--color-rose-900);
+
+  /* ----------------------------------------------------------
+     Colors — Semantic (다크모드 자동 반영)
+     ---------------------------------------------------------- */
+
+  /* Object */
+  --color-object-boldest:     var(--color-object-boldest);
+  --color-object-bolder:      var(--color-object-bolder);
+  --color-object-bold:        var(--color-object-bold);
+  --color-object-normal:      var(--color-object-normal);
+  --color-object-neutral:     var(--color-object-neutral);
+  --color-object-alternative: var(--color-object-alternative);
+  --color-object-assistive:   var(--color-object-assistive);
+  --color-object-subtle:      var(--color-object-subtle);
+  --color-object-subtler:     var(--color-object-subtler);
+  --color-object-subtlest:    var(--color-object-subtlest);
+
+  /* Object Inverse */
+  --color-object-inverse-boldest:     var(--color-object-inverse-boldest);
+  --color-object-inverse-bolder:      var(--color-object-inverse-bolder);
+  --color-object-inverse-bold:        var(--color-object-inverse-bold);
+  --color-object-inverse-normal:      var(--color-object-inverse-normal);
+  --color-object-inverse-neutral:     var(--color-object-inverse-neutral);
+  --color-object-inverse-alternative: var(--color-object-inverse-alternative);
+  --color-object-inverse-assistive:   var(--color-object-inverse-assistive);
+  --color-object-inverse-subtle:      var(--color-object-inverse-subtle);
+  --color-object-inverse-subtler:     var(--color-object-inverse-subtler);
+  --color-object-inverse-subtlest:    var(--color-object-inverse-subtlest);
+
+  /* Surface */
+  --color-surface-shallowest: var(--color-surface-shallowest);
+  --color-surface-shallower:  var(--color-surface-shallower);
+  --color-surface-shallow:    var(--color-surface-shallow);
+  --color-surface-standard:   var(--color-surface-standard);
+  --color-surface-deep:       var(--color-surface-deep);
+  --color-surface-deeper:     var(--color-surface-deeper);
+  --color-surface-deepest:    var(--color-surface-deepest);
+
+  /* Surface Inverse */
+  --color-surface-inverse-shallowest: var(--color-surface-inverse-shallowest);
+  --color-surface-inverse-shallower:  var(--color-surface-inverse-shallower);
+  --color-surface-inverse-shallow:    var(--color-surface-inverse-shallow);
+  --color-surface-inverse-standard:   var(--color-surface-inverse-standard);
+  --color-surface-inverse-deep:       var(--color-surface-inverse-deep);
+  --color-surface-inverse-deeper:     var(--color-surface-inverse-deeper);
+  --color-surface-inverse-deepest:    var(--color-surface-inverse-deepest);
+
+  /* Stroke */
+  --color-stroke-bold:        var(--color-stroke-bold);
+  --color-stroke-normal:      var(--color-stroke-normal);
+  --color-stroke-neutral:     var(--color-stroke-neutral);
+  --color-stroke-alternative: var(--color-stroke-alternative);
+  --color-stroke-subtle:      var(--color-stroke-subtle);
+  --color-stroke-subtler:     var(--color-stroke-subtler);
+  --color-stroke-assistive:   var(--color-stroke-assistive);
+
+  /* Stroke Alpha */
+  --color-stroke-alpha-bold:        var(--color-stroke-alpha-bold);
+  --color-stroke-alpha-normal:      var(--color-stroke-alpha-normal);
+  --color-stroke-alpha-neutral:     var(--color-stroke-alpha-neutral);
+  --color-stroke-alpha-alternative: var(--color-stroke-alpha-alternative);
+  --color-stroke-alpha-subtle:      var(--color-stroke-alpha-subtle);
+  --color-stroke-alpha-assistive:   var(--color-stroke-alpha-assistive);
+  --color-stroke-alpha-subtler:     var(--color-stroke-alpha-subtler);
+
+  /* Fill */
+  --color-fill-boldest:     var(--color-fill-boldest);
+  --color-fill-bolder:      var(--color-fill-bolder);
+  --color-fill-bold:        var(--color-fill-bold);
+  --color-fill-normal:      var(--color-fill-normal);
+  --color-fill-neutral:     var(--color-fill-neutral);
+  --color-fill-alternative: var(--color-fill-alternative);
+  --color-fill-assistive:   var(--color-fill-assistive);
+  --color-fill-subtle:      var(--color-fill-subtle);
+  --color-fill-subtler:     var(--color-fill-subtler);
+  --color-fill-subtlest:    var(--color-fill-subtlest);
+
+  /* Accent */
+  --color-accent-bolder:      var(--color-accent-bolder);
+  --color-accent-bold:        var(--color-accent-bold);
+  --color-accent-normal:      var(--color-accent-normal);
+  --color-accent-neutral:     var(--color-accent-neutral);
+  --color-accent-alternative: var(--color-accent-alternative);
+  --color-accent-assistive:   var(--color-accent-assistive);
+  --color-accent-subtle:      var(--color-accent-subtle);
+  --color-accent-subtler:     var(--color-accent-subtler);
+  --color-accent-subtlest:    var(--color-accent-subtlest);
+
+  /* Accent Alpha */
+  --color-accent-alpha-assistive: var(--color-accent-alpha-assistive);
+  --color-accent-alpha-subtle:    var(--color-accent-alpha-subtle);
+  --color-accent-alpha-subtler:   var(--color-accent-alpha-subtler);
+  --color-accent-alpha-subtlest:  var(--color-accent-alpha-subtlest);
+
+  /* Curtain */
+  --color-curtain-bright: var(--color-curtain-bright);
+  --color-curtain-dim:    var(--color-curtain-dim);
+  --color-curtain-dimmer: var(--color-curtain-dimmer);
+
+  /* Interaction */
+  --color-interaction-bold:      var(--color-interaction-bold);
+  --color-interaction-normal:    var(--color-interaction-normal);
+  --color-interaction-assistive: var(--color-interaction-assistive);
+  --color-interaction-subtle:    var(--color-interaction-subtle);
+  --color-interaction-focus:     var(--color-interaction-focus);
+
+  /* Feedback — Positive */
+  --color-feedback-positive-bolder:      var(--color-feedback-positive-bolder);
+  --color-feedback-positive-bold:        var(--color-feedback-positive-bold);
+  --color-feedback-positive-normal:      var(--color-feedback-positive-normal);
+  --color-feedback-positive-neutral:     var(--color-feedback-positive-neutral);
+  --color-feedback-positive-alternative: var(--color-feedback-positive-alternative);
+  --color-feedback-positive-assistive:   var(--color-feedback-positive-assistive);
+  --color-feedback-positive-subtle:      var(--color-feedback-positive-subtle);
+  --color-feedback-positive-subtler:     var(--color-feedback-positive-subtler);
+
+  /* Feedback — Destructive */
+  --color-feedback-destructive-bolder:      var(--color-feedback-destructive-bolder);
+  --color-feedback-destructive-bold:        var(--color-feedback-destructive-bold);
+  --color-feedback-destructive-normal:      var(--color-feedback-destructive-normal);
+  --color-feedback-destructive-neutral:     var(--color-feedback-destructive-neutral);
+  --color-feedback-destructive-alternative: var(--color-feedback-destructive-alternative);
+  --color-feedback-destructive-assistive:   var(--color-feedback-destructive-assistive);
+  --color-feedback-destructive-subtle:      var(--color-feedback-destructive-subtle);
+  --color-feedback-destructive-subtler:     var(--color-feedback-destructive-subtler);
+
+  /* Feedback — Notifying */
+  --color-feedback-notifying-bolder:      var(--color-feedback-notifying-bolder);
+  --color-feedback-notifying-bold:        var(--color-feedback-notifying-bold);
+  --color-feedback-notifying-normal:      var(--color-feedback-notifying-normal);
+  --color-feedback-notifying-neutral:     var(--color-feedback-notifying-neutral);
+  --color-feedback-notifying-alternative: var(--color-feedback-notifying-alternative);
+  --color-feedback-notifying-assistive:   var(--color-feedback-notifying-assistive);
+  --color-feedback-notifying-subtle:      var(--color-feedback-notifying-subtle);
+  --color-feedback-notifying-subtler:     var(--color-feedback-notifying-subtler);
+
+  /* ----------------------------------------------------------
+     Spacing (px 단위 고정 스케일)
+     기본 Tailwind rem 스케일 대신 디자인 시스템 px 값 사용
+     ---------------------------------------------------------- */
+  --spacing-0:   var(--spacing-0);
+  --spacing-1:   var(--spacing-1);
+  --spacing-2:   var(--spacing-2);
+  --spacing-4:   var(--spacing-4);
+  --spacing-6:   var(--spacing-6);
+  --spacing-8:   var(--spacing-8);
+  --spacing-10:  var(--spacing-10);
+  --spacing-12:  var(--spacing-12);
+  --spacing-16:  var(--spacing-16);
+  --spacing-20:  var(--spacing-20);
+  --spacing-24:  var(--spacing-24);
+  --spacing-32:  var(--spacing-32);
+  --spacing-40:  var(--spacing-40);
+  --spacing-48:  var(--spacing-48);
+  --spacing-56:  var(--spacing-56);
+  --spacing-64:  var(--spacing-64);
+  --spacing-80:  var(--spacing-80);
+  --spacing-96:  var(--spacing-96);
+  --spacing-120: var(--spacing-120);
+  --spacing-160: var(--spacing-160);
+
+  /* ----------------------------------------------------------
+     Border Radius
+     ---------------------------------------------------------- */
+  --radius-none: var(--radius-0);
+  --radius-sm:   var(--radius-4);
+  --radius-md:   var(--radius-6);
+  --radius-lg:   var(--radius-8);
+  --radius-xl:   var(--radius-12);
+  --radius-2xl:  var(--radius-16);
+  --radius-full: var(--radius-full);
+
+  /* ----------------------------------------------------------
+     Border Width
+     ---------------------------------------------------------- */
+  --border-0: var(--stroke-none);
+  --border-1: var(--stroke-1);
+  --border-2: var(--stroke-2);
+  --border-3: var(--stroke-3);
+  --border-6: var(--stroke-6);
+
+  /* ----------------------------------------------------------
+     Box Shadow / Elevation
+     ---------------------------------------------------------- */
+  --shadow-embossed: var(--shadow-embossed);
+  --shadow-floated:  var(--shadow-floated);
+  --shadow-overlay:  var(--shadow-overlay);
+}

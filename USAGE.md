@@ -343,52 +343,126 @@ CSS 변수는 `--` 접두사로 카테고리별로 정의됩니다.
 
 ---
 
-## Tailwind CSS 연동
+## Tailwind CSS v4 연동
 
-디자인 시스템의 `tailwind.config.ts`를 소비 프로젝트의 Tailwind 설정에서 `preset`으로 가져옵니다.
+**Tailwind CSS v4** 기준입니다. v3 방식(`tailwind.config.ts` preset)은 더 이상 지원하지 않습니다.
 
-```ts
-// tailwind.config.ts (소비 프로젝트)
-import type { Config } from "tailwindcss";
-import dsConfig from "@aquaman122/design-system/tailwind.config";
+### 설치 (소비 프로젝트)
 
-const config: Config = {
-  presets: [dsConfig],
-  content: ["./src/**/*.{ts,tsx}"],
-};
-
-export default config;
+```bash
+npm install tailwindcss @tailwindcss/vite   # Vite 사용 시
+# 또는
+npm install tailwindcss @tailwindcss/postcss  # PostCSS 사용 시
 ```
 
-> **주의:** `tailwind.config.ts`는 패키지 `exports` 필드에 포함되어 있지 않습니다. 로컬 참조 시 상대 경로를 사용하세요.
->
-> ```ts
-> import dsConfig from "../aquaman122-design-system/tailwind.config";
-> ```
+### CSS 진입점에 import
+
+v3처럼 JS 설정 파일 없이, **CSS 한 줄**로 디자인 시스템 전체 테마가 적용됩니다.
+
+```css
+/* src/index.css 또는 global.css */
+@import "@aquaman122/design-system/tailwind";
+```
+
+이 한 줄이 처리하는 내용:
+
+- `@import "tailwindcss"` — Tailwind base/components/utilities 주입
+- Pretendard Variable 웹폰트 로드 (CDN)
+- `:root` 에 모든 CSS 변수 주입 (색상·타이포·간격·그림자)
+- `@media (prefers-color-scheme: dark)` + `[data-theme="dark"]` 다크 모드 자동 적용
+- `@theme inline` — 모든 디자인 토큰을 Tailwind 유틸리티로 등록
+
+### Vite 설정 예시
+
+```ts
+// vite.config.ts
+import { defineConfig } from "vite";
+import tailwindcss from "@tailwindcss/vite";
+
+export default defineConfig({
+  plugins: [tailwindcss()],
+});
+```
+
+### PostCSS 설정 예시
+
+```js
+// postcss.config.mjs
+export default {
+  plugins: {
+    "@tailwindcss/postcss": {},
+  },
+};
+```
+
+### 소비 프로젝트에서 추가 테마 확장
+
+디자인 시스템 테마에 프로젝트 고유 토큰을 추가하려면 import 뒤에 `@theme`을 이어 작성합니다.
+
+```css
+/* src/index.css */
+@import "@aquaman122/design-system/tailwind";
+
+@theme {
+  --color-brand-primary: #ff5fa0;
+  --spacing-128: 128px;
+}
+```
 
 ### Tailwind 클래스 예시
 
 ```tsx
-// 폰트
-<p className="font-pretendard text-label-md font-label-normal">레이블</p>
+/* 폰트 패밀리 */
+<p className="font-pretendard">Pretendard 폰트</p>
+<code className="font-d2coding">D2Coding 폰트</code>
 
-// 색상 (CSS 변수 연동)
-<div className="bg-surface-standard text-object-bolder border border-stroke-subtle" />
+/* 폰트 사이즈 + 행간 + 자간 (한 번에 적용) */
+<h1 className="text-title-2">제목</h1>
+<p className="text-body-md">본문</p>
+<span className="text-label-sm">레이블</span>
+<code className="text-syntax-sm">코드</code>
 
-// 간격
-<div className="p-4 gap-2" />   // Tailwind 기본 스케일 사용
-<div className="p-[var(--spacing-16)]" />  // 디자인 토큰 직접 참조
+/* 폰트 굵기 */
+<p className="font-pretendard text-body-md font-body-bold">굵은 본문</p>
+<span className="text-label-md font-label-normal">일반 레이블</span>
 
-// 그림자
-<div className="shadow-floated" />
+/* 색상 — 다크모드 자동 반영 */
+<div className="bg-surface-standard text-object-bolder" />
+<div className="border border-stroke-subtle" />
+<span className="text-accent-normal" />
+<span className="text-feedback-destructive-normal" />
+
+/* 간격 (px 단위 디자인 시스템 스케일) */
+<div className="p-16 gap-8" />
+<div className="px-24 py-12" />
+<div className="mt-32 mb-20" />
+
+/* 테두리 */
+<div className="border-1 border-stroke-subtle" />
+<div className="border-2 border-accent-normal" />
+
+/* 반경 */
+<div className="rounded-md" />   {/* 6px */}
+<div className="rounded-xl" />   {/* 12px */}
+<div className="rounded-full" /> {/* 9999px */}
+
+/* 그림자 */
 <div className="shadow-embossed" />
+<div className="shadow-floated" />
 <div className="shadow-overlay" />
 
-// 텍스트 유틸리티 클래스
-<p className="text-body-md" />
-<p className="text-label-sm" />
-<code className="text-syntax-sm" />
+/* 다크모드 variant */
+<div className="bg-surface-deep dark:bg-surface-standard" />
 ```
+
+### CSS 변수만 필요한 경우 (Tailwind 미사용)
+
+```ts
+// main.ts / _app.tsx / layout.tsx
+import "@aquaman122/design-system/css";
+```
+
+Tailwind 없이 CSS 커스텀 프로퍼티만 주입합니다.
 
 ---
 
@@ -442,7 +516,8 @@ designConventionGuidelines.dialogButtonOrder.order
 | Import 경로 | 내용 |
 |---|---|
 | `@aquaman122/design-system` | 전체 토큰 + 가이드라인 |
-| `@aquaman122/design-system/css` | CSS 커스텀 프로퍼티 (변수) |
+| `@aquaman122/design-system/css` | CSS 커스텀 프로퍼티만 (Tailwind 미사용) |
+| `@aquaman122/design-system/tailwind` | Tailwind v4 전체 설정 CSS (권장) |
 | `@aquaman122/design-system/tokens` | 토큰만 (컴포넌트 제외) |
 | `@aquaman122/design-system/guidelines` | 가이드라인만 |
 | `@aquaman122/design-system/components` | React 컴포넌트만 |
