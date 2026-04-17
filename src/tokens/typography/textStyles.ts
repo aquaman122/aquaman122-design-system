@@ -1,10 +1,13 @@
 /**
  * Text Style Tokens
- * Figma: semantic/textStyle/*
+ * KT마켓 타이포그래피 가이드 기준
  *
- * 각 스타일은 fontSize(px), fontWeight, lineHeight(px), letterSpacing(px) 포함
- * 출처: Figma variable defs (BxuymHkc9xIpugrJA2UvK0)
+ * lineHeight: 비율 기반 (1.0 ~ 1.6)
+ * letterSpacing: px 단위 (fontSize별 매핑)
+ * fontWeight: 400(Regular), 500(Medium), 700(Bold), 800(ExtraBold)
  */
+
+import { FONT } from "./typeface";
 
 export interface TextStyle {
   fontFamily: string;
@@ -14,253 +17,167 @@ export interface TextStyle {
   letterSpacing: number;
 }
 
-/** Primitive font scale */
-export const primitiveFont = {
-  size: {
-    title:  { 1: 20, 2: 24, 3: 28, 4: 32 },
-    body:   { "2xs": 13, sm: 15, md: 16 },
-    label:  { xs: 12, sm: 13, md: 15, lg: 16 },
-    syntax: { xs: 12, sm: 13, lg: 16 },
-  },
-  weight: {
-    title:  { normal: 570, bold: 620 },
-    body:   { normal: 400, bold: 430 },
-    label:  { subtle: 400, normal: 450, bold: 500 },
-    syntax: { normal: 400 },
-  },
-  lineHeight: {
-    title:  { 1: 26, 2: 31.2, 3: 36.4, 4: 41.6 },
-    body:   { "2xs": 20.8, sm: 24, md: 25.6 },
-    label:  { xs: 18, sm: 19.5, md: 22.5, lg: 24 },
-    syntax: { xs: 20.4, sm: 22.1, lg: 27.2 },
-  },
-  letterSpacing: {
-    title:  { 1: -0.22, 2: -0.36, 3: -0.48, 4: -0.64 },
-    body:   { "2xs": 0.08, sm: 0.056, md: 0.045 },
-    label:  { xs: -0.05, sm: -0.08, md: -0.12, lg: -0.16 },
-    syntax: { xs: 0, sm: 0, lg: 0 },
-  },
+// ── letterSpacing 룩업 테이블 ──────────────────────────────────
+/**
+ * fontSize → letterSpacing(px) 매핑
+ * CSS 토큰에서 역산한 값
+ */
+export const letterSpacingMap: Record<number, number> = {
+  11: -0.16,
+  12: -0.24,
+  13: -0.24,
+  14: -0.24,
+  15: -0.3,
+  16: -0.3,
+  17: -0.34,
+  18: -0.36,
+  20: -0.4,
+  21: -0.42,
+  22: -0.44,
+  24: -0.5,
+  26: -0.5,
+  28: -1,
 } as const;
 
-/** Semantic text styles */
+/** fontSize에 맞는 letterSpacing을 반환. 24 이상은 -0.5, 28은 -1 */
+export function getLetterSpacing(fontSize: number): number {
+  if (fontSize in letterSpacingMap) return letterSpacingMap[fontSize];
+  if (fontSize >= 28) return -1;
+  if (fontSize >= 24) return -0.5;
+  return -0.24; // 기본값
+}
+
+// ── lineHeight 가이드 ─────────────────────────────────────────
+/**
+ * 용도별 lineHeight 비율
+ *
+ * | 용도           | lineHeight | fontSize 범위 |
+ * |----------------|------------|---------------|
+ * | 대형 가격·숫자 | 1.1        | 28+           |
+ * | 헤딩·가격      | 1.2        | 21–27         |
+ * | 소제목         | 1.3        | 18–20         |
+ * | 섹션 타이틀    | 1.4        | 14–17         |
+ * | 본문·설명      | 1.5        | 12–14         |
+ * | 긴 본문·공지   | 1.6        | 12–14 (여러줄)|
+ * | 뱃지·단일행    | 1 or 1.2   | 버튼, 배지    |
+ */
+export const lineHeightGuide = {
+  largePrice: 1.1,
+  heading: 1.2,
+  subtitle: 1.3,
+  sectionTitle: 1.4,
+  body: 1.5,
+  longBody: 1.6,
+  badge: 1,
+} as const;
+
+// ── 색상 토큰 ─────────────────────────────────────────────────
+/** 타이포그래피에 사용되는 색상 토큰 */
+export const textColor = {
+  /** 본문, 제목, 가격 */
+  primary: "#24292E",
+  /** 서브 레이블, 보조 설명 */
+  secondary: "#3F4750",
+  /** 비활성, 힌트, 구분자 */
+  muted: "#868E96",
+  /** 비활성 상태 */
+  disabled: "#ADB5BD",
+  /** 강조, 링크, CTA */
+  brand: "#0066FF",
+  /** 경고, 오류 */
+  error: "#EF4444",
+  /** 반전 (버튼 위 흰색 등) */
+  inverse: "#FFFFFF",
+} as const;
+
+// ── 시맨틱 텍스트 스타일 ──────────────────────────────────────
+/** 역할 기반 텍스트 스타일 프리셋 */
 export const textStyles = {
-  // ── Title ──────────────────────────────────────────────────
-  title: {
-    /** 20px / SemiBold(570) / lh 26 / ls -0.22 */
-    1: {
-      fontFamily: "Pretendard Variable",
-      fontSize: 20,
-      fontWeight: 570,
-      lineHeight: 26,
-      letterSpacing: -0.22,
-    } satisfies TextStyle,
-    /** 24px / SemiBold(570) / lh 31.2 / ls -0.36 */
-    2: {
-      fontFamily: "Pretendard Variable",
-      fontSize: 24,
-      fontWeight: 570,
-      lineHeight: 31.2,
-      letterSpacing: -0.36,
-    } satisfies TextStyle,
-    /** 28px / SemiBold(620) / lh 36.4 / ls -0.48 */
-    3: {
-      fontFamily: "Pretendard Variable",
-      fontSize: 28,
-      fontWeight: 620,
-      lineHeight: 36.4,
-      letterSpacing: -0.48,
-    } satisfies TextStyle,
-    /** 32px / SemiBold(620) / lh 41.6 / ls -0.64 */
-    4: {
-      fontFamily: "Pretendard Variable",
-      fontSize: 32,
-      fontWeight: 620,
-      lineHeight: 41.6,
-      letterSpacing: -0.64,
-    } satisfies TextStyle,
-  },
+  /** 대형 가격 — 22/800/1.2/-0.44, tabular-nums 권장 */
+  largePrice: {
+    fontFamily: FONT,
+    fontSize: 22,
+    fontWeight: 800,
+    lineHeight: 1.2,
+    letterSpacing: -0.44,
+  } satisfies TextStyle,
 
-  // ── Body ───────────────────────────────────────────────────
+  /** 섹션 타이틀 — 17/700/1.4/-0.34 */
+  sectionTitle: {
+    fontFamily: FONT,
+    fontSize: 17,
+    fontWeight: 700,
+    lineHeight: 1.4,
+    letterSpacing: -0.34,
+  } satisfies TextStyle,
+
+  /** 카드 소제목 (강조) — 14/700/1.4/-0.24 */
+  cardSubtitle: {
+    fontFamily: FONT,
+    fontSize: 14,
+    fontWeight: 700,
+    lineHeight: 1.4,
+    letterSpacing: -0.24,
+  } satisfies TextStyle,
+
+  /** 본문 설명 — 13/500/1.5/-0.24 */
   body: {
-    "2xs": {
-      /** 13px / Regular(400) / lh 20.8 / ls 0.08 */
-      normal: {
-        fontFamily: "Pretendard Variable",
-        fontSize: 13,
-        fontWeight: 400,
-        lineHeight: 20.8,
-        letterSpacing: 0.08,
-      } satisfies TextStyle,
-      /** 13px / Medium(430) / lh 20.8 / ls 0.08 */
-      bold: {
-        fontFamily: "Pretendard Variable",
-        fontSize: 13,
-        fontWeight: 430,
-        lineHeight: 20.8,
-        letterSpacing: 0.08,
-      } satisfies TextStyle,
-    },
-    /** 15px / Regular(400) / lh 24 / ls 0.056 */
-    sm: {
-      normal: {
-        fontFamily: "Pretendard Variable",
-        fontSize: 15,
-        fontWeight: 400,
-        lineHeight: 24,
-        letterSpacing: 0.056,
-      } satisfies TextStyle,
-      bold: {
-        fontFamily: "Pretendard Variable",
-        fontSize: 15,
-        fontWeight: 430,
-        lineHeight: 24,
-        letterSpacing: 0.056,
-      } satisfies TextStyle,
-    },
-    /** 16px / Regular(400) / lh 25.6 / ls 0.045 — 피드백 메세지, 본문 기본 */
-    md: {
-      normal: {
-        fontFamily: "Pretendard Variable",
-        fontSize: 16,
-        fontWeight: 400,
-        lineHeight: 25.6,
-        letterSpacing: 0.045,
-      } satisfies TextStyle,
-      bold: {
-        fontFamily: "Pretendard Variable",
-        fontSize: 16,
-        fontWeight: 430,
-        lineHeight: 25.6,
-        letterSpacing: 0.045,
-      } satisfies TextStyle,
-    },
-  },
+    fontFamily: FONT,
+    fontSize: 13,
+    fontWeight: 500,
+    lineHeight: 1.5,
+    letterSpacing: -0.24,
+  } satisfies TextStyle,
 
-  // ── Label ──────────────────────────────────────────────────
-  label: {
-    xs: {
-      /** 12px / Regular(400) / lh 18 / ls -0.05 */
-      subtle: {
-        fontFamily: "Pretendard Variable",
-        fontSize: 12,
-        fontWeight: 400,
-        lineHeight: 18,
-        letterSpacing: -0.05,
-      } satisfies TextStyle,
-      /** 12px / Medium(450) / lh 18 / ls -0.05 */
-      normal: {
-        fontFamily: "Pretendard Variable",
-        fontSize: 12,
-        fontWeight: 450,
-        lineHeight: 18,
-        letterSpacing: -0.05,
-      } satisfies TextStyle,
-      /** 12px / SemiBold(500) / lh 18 / ls -0.05 */
-      bold: {
-        fontFamily: "Pretendard Variable",
-        fontSize: 12,
-        fontWeight: 500,
-        lineHeight: 18,
-        letterSpacing: -0.05,
-      } satisfies TextStyle,
-    },
-    sm: {
-      /** 13px / Regular(400) / lh 19.5 / ls -0.08 */
-      subtle: {
-        fontFamily: "Pretendard Variable",
-        fontSize: 13,
-        fontWeight: 400,
-        lineHeight: 19.5,
-        letterSpacing: -0.08,
-      } satisfies TextStyle,
-      /** 13px / Medium(450) / lh 19.5 / ls -0.08 */
-      normal: {
-        fontFamily: "Pretendard Variable",
-        fontSize: 13,
-        fontWeight: 450,
-        lineHeight: 19.5,
-        letterSpacing: -0.08,
-      } satisfies TextStyle,
-      /** 13px / SemiBold(500) / lh 19.5 / ls -0.08 */
-      bold: {
-        fontFamily: "Pretendard Variable",
-        fontSize: 13,
-        fontWeight: 500,
-        lineHeight: 19.5,
-        letterSpacing: -0.08,
-      } satisfies TextStyle,
-    },
-    md: {
-      /** 15px / Regular(400) / lh 22.5 / ls -0.12 */
-      subtle: {
-        fontFamily: "Pretendard Variable",
-        fontSize: 15,
-        fontWeight: 400,
-        lineHeight: 22.5,
-        letterSpacing: -0.12,
-      } satisfies TextStyle,
-      /** 15px / Medium(450) / lh 22.5 / ls -0.12 */
-      normal: {
-        fontFamily: "Pretendard Variable",
-        fontSize: 15,
-        fontWeight: 450,
-        lineHeight: 22.5,
-        letterSpacing: -0.12,
-      } satisfies TextStyle,
-      /** 15px / SemiBold(500) / lh 22.5 / ls -0.12 */
-      bold: {
-        fontFamily: "Pretendard Variable",
-        fontSize: 15,
-        fontWeight: 500,
-        lineHeight: 22.5,
-        letterSpacing: -0.12,
-      } satisfies TextStyle,
-    },
-    lg: {
-      /** 16px / Medium(450) / lh 24 / ls -0.16 */
-      normal: {
-        fontFamily: "Pretendard Variable",
-        fontSize: 16,
-        fontWeight: 450,
-        lineHeight: 24,
-        letterSpacing: -0.16,
-      } satisfies TextStyle,
-      /** 16px / SemiBold(500) / lh 24 / ls -0.16 */
-      bold: {
-        fontFamily: "Pretendard Variable",
-        fontSize: 16,
-        fontWeight: 500,
-        lineHeight: 24,
-        letterSpacing: -0.16,
-      } satisfies TextStyle,
-    },
-  },
+  /** 보조 레이블 (muted) — 12/500/1.5/-0.24 */
+  mutedLabel: {
+    fontFamily: FONT,
+    fontSize: 12,
+    fontWeight: 500,
+    lineHeight: 1.5,
+    letterSpacing: -0.24,
+  } satisfies TextStyle,
 
-  // ── Syntax ─────────────────────────────────────────────────
-  syntax: {
-    /** 12px / Regular(400) / lh 20.4 / ls 0 */
-    xs: {
-      fontFamily: "D2Coding",
-      fontSize: 12,
-      fontWeight: 400,
-      lineHeight: 20.4,
-      letterSpacing: 0,
-    } satisfies TextStyle,
-    /** 13px / Regular(400) / lh 22.1 / ls 0 */
-    sm: {
-      fontFamily: "D2Coding",
-      fontSize: 13,
-      fontWeight: 400,
-      lineHeight: 22.1,
-      letterSpacing: 0,
-    } satisfies TextStyle,
-    /** 16px / Regular(400) / lh 27.2 / ls 0 */
-    lg: {
-      fontFamily: "D2Coding",
-      fontSize: 16,
-      fontWeight: 400,
-      lineHeight: 27.2,
-      letterSpacing: 0,
-    } satisfies TextStyle,
+  /** 긴 안내문 / 공지 — 12/400/1.6/-0.24 */
+  notice: {
+    fontFamily: FONT,
+    fontSize: 12,
+    fontWeight: 400,
+    lineHeight: 1.6,
+    letterSpacing: -0.24,
+  } satisfies TextStyle,
+
+  /** 버튼 텍스트 (primary CTA) — 17/700/1/-0.3 */
+  buttonPrimary: {
+    fontFamily: FONT,
+    fontSize: 17,
+    fontWeight: 700,
+    lineHeight: 1,
+    letterSpacing: -0.3,
+  } satisfies TextStyle,
+
+  /** 버튼 텍스트 (secondary / outline) — 13/500/1.5/+0.08 */
+  buttonSecondary: {
+    fontFamily: FONT,
+    fontSize: 13,
+    fontWeight: 500,
+    lineHeight: 1.5,
+    letterSpacing: 0.08,
+  } satisfies TextStyle,
+} as const;
+
+// ── Primitive 폰트 스케일 (선택적 조합용) ────────────────────
+/** 개별 fontSize/fontWeight를 조합해서 사용할 때 참조 */
+export const primitiveFont = {
+  size: {
+    11: 11, 12: 12, 13: 13, 14: 14, 15: 15,
+    16: 16, 17: 17, 18: 18, 20: 20, 21: 21,
+    22: 22, 24: 24, 28: 28,
+  },
+  weight: {
+    regular: 400,
+    medium: 500,
+    bold: 700,
+    extraBold: 800,
   },
 } as const;

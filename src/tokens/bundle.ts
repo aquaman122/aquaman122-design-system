@@ -7,7 +7,16 @@ import { primitiveColors } from "./colors/primitive";
 import { semanticColors } from "./colors/semantic";
 import { themeColors } from "./colors/theme";
 import { feedbackColors } from "./colors/feedback";
-import { typeface, fontFamily, textStyles, primitiveFont } from "./typography";
+import {
+  FONT,
+  typeface,
+  fontFamily,
+  textStyles,
+  textColor,
+  letterSpacingMap,
+  lineHeightGuide,
+  primitiveFont,
+} from "./typography";
 import { spacing } from "./spacing";
 import { radius } from "./radius";
 import { strokeWeight } from "./stroke";
@@ -23,9 +32,13 @@ const tokens = {
     feedback:  feedbackColors,
   },
   typography: {
+    FONT,
     typeface,
     fontFamily,
     textStyles,
+    textColor,
+    letterSpacingMap,
+    lineHeightGuide,
     font: primitiveFont,
   },
   spacing,
